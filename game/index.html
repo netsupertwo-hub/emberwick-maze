@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick — a lantern maze</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◆</span>
+      <div><h1>Emberwick</h1><p>a lantern maze · find the moon shards, light the gate</p></div>
+    </div>
+    <div id="level-banner"><span id="level-name">Level 1 · First Hedge</span><span id="level-goal">Collect 2 moon shards, then reach the gate</span></div>
+    <div class="top-actions">
+      <button id="btn-sound" type="button" title="Sound on/off (M)">♪ Sound</button>
+      <button id="btn-pause" type="button" title="Pause (P)">❚❚ Pause</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">↺ Restart</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="stage-wrap">
+      <canvas id="game" width="880" height="660" aria-label="Emberwick maze. Use arrow keys or WASD to move, click a corridor to walk there, H for a hint."></canvas>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="overlay"></div>
+    </section>
+
+    <aside id="hud">
+      <section class="panel" id="run-panel">
+        <h2>⏱ This run</h2>
+        <div class="stat-grid">
+          <div><span class="stat-label">Time</span><strong id="stat-time">0:00.0</strong></div>
+          <div><span class="stat-label">Moves</span><strong id="stat-moves">0</strong></div>
+          <div><span class="stat-label">Score</span><strong id="stat-score">0</strong></div>
+          <div><span class="stat-label">Par</span><strong id="stat-par">1:30</strong></div>
+        </div>
+        <div class="bar-row"><span>Map explored</span><strong id="stat-explored">0%</strong></div>
+        <div class="bar"><div id="bar-explored"></div></div>
+      </section>
+
+      <section class="panel" id="objective-panel">
+        <h2>◆ Moon shards</h2>
+        <div id="shards" aria-label="Moon shards collected"></div>
+        <p id="objective-text">The gate stays sealed until every shard is lit.</p>
+        <div class="bar-row"><span>🪔 Lantern oil</span><strong id="stat-oil">100</strong></div>
+        <div class="bar oil"><div id="bar-oil"></div></div>
+        <p class="hint-note">Oil burns as you walk. A dark lantern is slow — grab flasks.</p>
+      </section>
+
+      <section class="panel" id="map-panel">
+        <h2>🗺 Map — fills as you go</h2>
+        <canvas id="minimap" width="300" height="150" aria-label="Minimap of explored corridors"></canvas>
+        <div class="legend"><span><i class="dot you"></i>you</span><span><i class="dot shard"></i>shard</span><span><i class="dot gate"></i>gate</span><span><i class="dot wisp"></i>wisp</span></div>
+      </section>
+
+      <section class="panel" id="tools-panel">
+        <h2>🧭 Tools</h2>
+        <button id="btn-hint" type="button">✦ Hint path <small>H · +10s</small></button>
+        <button id="btn-hammer" type="button">⚒ Break cracked wall <small id="hammer-count">×0 · click wall</small></button>
+        <p class="hint-note">←↑↓→ / WASD move · click a corridor to walk there · pale wisps send you back to your last shard (+15s).</p>
+        <div id="dpad" aria-label="Touch direction pad">
+          <button type="button" data-dir="n" aria-label="Move up">▲</button>
+          <button type="button" data-dir="w" aria-label="Move left">◀</button>
+          <button type="button" data-dir="s" aria-label="Move down">▼</button>
+          <button type="button" data-dir="e" aria-label="Move right">▶</button>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
